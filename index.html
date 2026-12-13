@@ -182,7 +182,7 @@
 
   <script>
     const SUPABASE_URL = "https://jggmwyjisgajeeosuemq.supabase.co";
-    const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnZ213eWppc2dhamVlb3N1ZW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzIxMDEsImV4cCI6MjExMjcwODEwMX0.v5JoDEvKWB-hCmGuSzI7FI-goGrddJLo4jrQ7PRwLdY";
+    const SUPABASE_ANON = "sb_publishable_H8Un_zfq-DzAu2255hEIQA_x7bD16sU";
     const UPRIZE_KEYS = ["uprize", "bex", "o.d", "ducduy", "duc duy"];
 
     let currentMode = "1m";
@@ -201,7 +201,10 @@
 
     function isUprize(name) {
       const low = (name || "").toLowerCase();
-      return UPRIZE_KEYS.some(function(k) { return low.indexOf(k) !== -1; });
+      for (let i = 0; i < UPRIZE_KEYS.length; i++) {
+        if (low.indexOf(UPRIZE_KEYS[i]) !== -1) return true;
+      }
+      return false;
     }
 
     function toVN(isoStr) {
@@ -214,10 +217,11 @@
 
     function setMode(mode) {
       currentMode = mode;
-      document.querySelectorAll(".tab-btn").forEach(function(btn) {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
-      });
-      const label = mode === "1m" ? "1 phút" : mode === "1h" ? "1 giờ" : "24 giờ";
+      const btns = document.querySelectorAll(".tab-btn");
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("active", btns[i].dataset.mode === mode);
+      }
+      const label = mode === "1m" ? "1 phút" : (mode === "1h" ? "1 giờ" : "24 giờ");
       document.getElementById("mainTitle").innerText = "Lịch sử từng mốc " + label;
       buildAndRender();
     }
@@ -225,6 +229,7 @@
     async function loadData() {
       const awardId = document.getElementById("awardSelect").value;
       const url = SUPABASE_URL + "/rest/v1/vote_snapshots?award_id=eq." + awardId + "&select=created_at,top5&order=created_at.desc&limit=3000";
+      document.getElementById("vsLine").innerText = "Đang tải dữ liệu...";
 
       try {
         const res = await fetch(url, {
@@ -235,7 +240,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          document.getElementById("vsLine").innerText = "Lỗi Supabase (" + res.status + "): " + JSON.stringify(data);
+          document.getElementById("vsLine").innerText = "Lỗi máy chủ (" + res.status + ")";
           return;
         }
         rawSnapshots = Array.isArray(data) ? data : [];
@@ -281,7 +286,7 @@
       const vsLine = document.getElementById("vsLine");
 
       if (!rawSnapshots.length) {
-        vsLine.innerText = "Chưa có dữ liệu trong kho cho hạng mục này. Hãy đợi bot chạy vài phút rồi bấm Làm mới.";
+        vsLine.innerText = "Chưa có dữ liệu trong kho cho mục này. Hãy đợi bot chạy vài phút rồi bấm Làm mới.";
         thead.innerHTML = "";
         tbody.innerHTML = "";
         return;
@@ -293,17 +298,24 @@
       const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
       const isClosed = vnNow.getUTCHours() === 0;
       const statusHtml = isClosed
-        ? '<span class="status-closed">Đang đóng cổng vote (00:00 – 01:00)</span>'
+        ? '<span class="status-closed">Đang đóng cổng vote (00:00 - 01:00)</span>'
         : '<span class="status-live">Mở cổng vote</span>';
 
-      const uIdx = currentTop5Meta.findIndex(function(c) { return isUprize(c.name); });
+      let uIdx = -1;
+      for (let i = 0; i < currentTop5Meta.length; i++) {
+        if (isUprize(currentTop5Meta[i].name)) {
+          uIdx = i;
+          break;
+        }
+      }
+
       if (uIdx !== -1) {
         const u = currentTop5Meta[uIdx];
         const above = uIdx > 0 ? currentTop5Meta[uIdx - 1] : null;
         const below = uIdx < currentTop5Meta.length - 1 ? currentTop5Meta[uIdx + 1] : null;
         const aboveTxt = above ? ("Kém #" + uIdx + " " + above.name + ': <strong style="color:#fff">' + fmt(above.votes - u.votes) + "</strong>") : "Đang dẫn đầu #1";
         const belowTxt = below ? (" • Hơn #" + (uIdx + 2) + " " + below.name + ': <strong style="color:#fff">' + fmt(u.votes - below.votes) + "</strong>") : "";
-        vsLine.innerHTML = '<strong style="color:var(--gold)">' + u.name + '</strong> (#' + (uIdx + 1) + ') <span class="vs-badge">GAP</span> ' + aboveTxt + belowTxt + ' • ' + statusHtml;
+        vsLine.innerHTML = '<strong style="color:var(--gold)">' + u.name + '</strong> (#' + (uIdx + 1) + ') <span class="vs-badge">GAP</span> ' + aboveTxt + belowTxt + " • " + statusHtml;
       } else {
         const top1 = currentTop5Meta[0];
         const top2 = currentTop5Meta[1];
@@ -378,20 +390,25 @@
         return { label: label, isLive: idx === 0, candCols: candCols, pairGaps: pairGaps };
       });
 
-      thead.innerHTML =
-        "<tr><th>Mốc</th>" +
-        currentTop5Meta.map(function(c, i) {
-          const cls = isUprize(c.name) ? "col-uprize" : (i === 0 ? "col-1" : "");
-          return '<th class="' + cls + '">#' + (i + 1) + " " + c.name + "</th>";
-        }).join("") +
-        "<th>Gap các hạng Top 5</th></tr>";
+      let headHtml = "<tr><th>Mốc</th>";
+      for (let i = 0; i < currentTop5Meta.length; i++) {
+        const c = currentTop5Meta[i];
+        const cls = isUprize(c.name) ? "col-uprize" : (i === 0 ? "col-1" : "");
+        headHtml += '<th class="' + cls + '">#' + (i + 1) + " " + c.name + "</th>";
+      }
+      headHtml += "<th>Gap các hạng Top 5</th></tr>";
+      thead.innerHTML = headHtml;
 
-      tbody.innerHTML = currentRows.map(function(r) {
+      let bodyHtml = "";
+      for (let rIdx = 0; rIdx < currentRows.length; rIdx++) {
+        const r = currentRows[rIdx];
         const timeCell = r.label.sub === "LIVE"
           ? '<span class="live-pill">LIVE</span>'
           : '<div class="moc-sub">' + r.label.sub + "</div>";
 
-        const candCells = r.candCols.map(function(c, i) {
+        let candCells = "";
+        for (let i = 0; i < r.candCols.length; i++) {
+          const c = r.candCols[i];
           const tdCls = isUprize(c.name) ? "col-uprize" : "";
           const deltaCls = c.delta > 0 ? "pos" : "zero";
           let gapLine = '<div class="val-gap-sub" style="color:var(--gold)">Dẫn đầu</div>';
@@ -399,7 +416,70 @@
             const gCls = c.gapToAbove < 0 ? "neg" : "pos";
             gapLine = '<div class="val-gap-sub">vs #' + i + ': <span class="' + gCls + '">' + fmtSigned(c.gapToAbove) + "</span></div>";
           }
-          return '<td class="' + tdCls + '">' +
+          candCells += '<td class="' + tdCls + '">' +
             '<div class="val-total">' + fmt(c.votes) + "</div>" +
             '<div class="val-delta ' + deltaCls + '">' + fmtSigned(c.delta) + "</div>" +
             gapLine +
+            "</td>";
+        }
+
+        let gapCells = "";
+        for (let gIdx = 0; gIdx < r.pairGaps.length; gIdx++) {
+          const g = r.pairGaps[gIdx];
+          const rowCls = g.highlight ? "gap-row gap-hl" : "gap-row";
+          const chgCls = g.change < 0 ? "pos" : (g.change > 0 ? "neg" : "zero");
+          gapCells += '<div class="' + rowCls + '">' +
+            '<span class="gap-lbl">' + g.pair + ":</span>" +
+            "<span>" + fmt(g.gap) + "</span>" +
+            '<span class="' + chgCls + '" style="font-size:0.74rem;">(' + fmtSigned(g.change) + ")</span>" +
+            "</div>";
+        }
+
+        bodyHtml += '<tr class="' + (r.isLive ? "row-live" : "") + '">' +
+          '<td><div class="moc-date">' + r.label.top + "</div>" + timeCell + "</td>" +
+          candCells +
+          '<td><div class="gap-stack">' + gapCells + "</div></td>" +
+          "</tr>";
+      }
+      tbody.innerHTML = bodyHtml;
+    }
+
+    function copyCSV() {
+      if (!currentRows.length) return;
+      const gapHeaders = ["#1-#2", "#2-#3", "#3-#4", "#4-#5"];
+      const headers = ["Moc"];
+      for (let i = 0; i < currentTop5Meta.length; i++) {
+        headers.push("#" + (i + 1) + " " + currentTop5Meta[i].name + " (Tong)");
+        headers.push("#" + (i + 1) + " " + currentTop5Meta[i].name + " (+/-)");
+      }
+      for (let g = 0; g < gapHeaders.length; g++) {
+        headers.push("Gap " + gapHeaders[g]);
+        headers.push("Gap " + gapHeaders[g] + " (+/-)");
+      }
+
+      const lines = [headers.join(",")];
+      for (let rIdx = 0; rIdx < currentRows.length; rIdx++) {
+        const r = currentRows[rIdx];
+        const moc = r.label.top + " (" + r.label.sub + ")";
+        const rowArr = ['"' + moc + '"'];
+        for (let c = 0; c < r.candCols.length; c++) {
+          rowArr.push(r.candCols[c].votes, r.candCols[c].delta);
+        }
+        for (let g = 0; g < r.pairGaps.length; g++) {
+          rowArr.push(r.pairGaps[g].gap, r.pairGaps[g].change);
+        }
+        lines.push(rowArr.join(","));
+      }
+
+      navigator.clipboard.writeText(lines.join("\n")).then(function() {
+        const btn = document.getElementById("copyCsvBtn");
+        btn.innerText = "Đã Copy!";
+        setTimeout(function() { btn.innerText = "Copy CSV"; }, 2000);
+      });
+    }
+
+    loadData();
+    setInterval(loadData, 30000);
+  </script>
+</body>
+</html>
