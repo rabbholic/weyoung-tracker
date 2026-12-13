@@ -182,7 +182,7 @@
 
   <script>
     const SUPABASE_URL = "https://jggmwyjisgajeeosuemq.supabase.co";
-    const SUPABASE_ANON = "sb_publishable_H8Un_zfq-DzAu2255hEIQA_x7bD16sU";
+    const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnZ213eWppc2dhamVlb3N1ZW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzIxMDEsImV4cCI6MjExMjcwODEwMX0.v5JoDEvKWB-hCmGuSzI7FI-goGrddJLo4jrQ7PRwLdY";
     const UPRIZE_KEYS = ["uprize", "bex", "o.d", "ducduy", "đức duy"];
 
     let currentMode = "1m";
@@ -194,7 +194,6 @@
     const fmtSigned = n => (n > 0 ? "+" : "") + Number(n).toLocaleString("vi-VN");
     const isUprize = name => UPRIZE_KEYS.some(k => (name || "").toLowerCase().includes(k));
 
-    // Chuyển giờ UTC sang giờ Việt Nam (UTC+7)
     function toVN(isoStr) {
       return new Date(new Date(isoStr).getTime() + 7 * 3600 * 1000);
     }
@@ -225,4 +224,41 @@
         const data = await res.json();
         rawSnapshots = Array.isArray(data) ? data : [];
         buildAndRender();
-        document.getElementById("lastSync").inner
+        document.getElementById("lastSync").innerText =
+          `Cập nhật lúc ${new Date().toLocaleTimeString("vi-VN")} • Tự động mỗi 30s`;
+      } catch (e) {
+        document.getElementById("vsLine").innerText = "Lỗi tải dữ liệu: " + e.message;
+      }
+    }
+
+    function getBucketKey(vnDate, mode) {
+      const y = vnDate.getUTCFullYear();
+      const m = pad2(vnDate.getUTCMonth() + 1);
+      const d = pad2(vnDate.getUTCDate());
+      const h = pad2(vnDate.getUTCHours());
+      const min = pad2(vnDate.getUTCMinutes());
+
+      if (mode === "1m") return `${y}-${m}-${d} ${h}:${min}`;
+      if (mode === "1h") return `${y}-${m}-${d} ${h}:00`;
+      const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
+      return `${shifted.getUTCFullYear()}-${pad2(shifted.getUTCMonth() + 1)}-${pad2(shifted.getUTCDate())}`;
+    }
+
+    function formatBucketLabel(vnDate, mode, isLive) {
+      const d = pad2(vnDate.getUTCDate());
+      const m = pad2(vnDate.getUTCMonth() + 1);
+      const h = pad2(vnDate.getUTCHours());
+      const min = pad2(vnDate.getUTCMinutes());
+
+      if (mode === "1m") return { top: `${h}:${min}`, sub: isLive ? "LIVE" : `${d}/${m}` };
+      if (mode === "1h") return { top: `${h}:00`, sub: isLive ? "LIVE" : `${d}/${m}` };
+      const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
+      return {
+        top: `${pad2(shifted.getUTCDate())}/${pad2(shifted.getUTCMonth() + 1)}`,
+        sub: isLive ? "LIVE" : "01:00"
+      };
+    }
+
+    function buildAndRender() {
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementBy
