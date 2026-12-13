@@ -7,150 +7,186 @@
   <style>
     :root {
       --bg: #0b0d12;
-      --panel: #14171f;
-      --panel-2: #1c202b;
-      --border: rgba(255, 255, 255, 0.08);
+      --card: #141821;
+      --card-hover: #1a202c;
+      --border: #232938;
       --text: #f3f4f6;
-      --muted: #9ca3af;
-      --gold: #f5c451;
-      --gold-bg: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
-      --green: #34d399;
-      --red: #f87171;
+      --muted: #8a94a6;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --green: #22c55e;
+      --red: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 18px; max-width: 1180px; margin: 0 auto; }
-
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
     }
-
-    .top-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
-      gap: 14px; margin-bottom: 18px;
+    .panel {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
     }
-    .title-area h1 { font-size: 1.45rem; font-weight: 800; color: #fef3c7; letter-spacing: -0.01em; }
-    .vs-line {
-      margin-top: 6px; font-size: 0.92rem; color: var(--muted);
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .sub-line {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
     .vs-badge {
-      background: #27272a; color: #e4e4e7; font-size: 0.72rem; font-weight: 800;
-      padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12);
+      background: #232938;
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
-    .status-live { color: var(--green); font-weight: 600; }
-    .status-closed { color: var(--gold); font-weight: 600; }
-
-    .award-picker select {
-      background: var(--panel-2); color: var(--text); border: 1px solid rgba(255,255,255,0.16);
-      padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 600;
-      cursor: pointer; outline: none; min-width: 240px;
+    .status-dot { color: var(--green); font-weight: 600; }
+    select, button {
+      background: #1b202c;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
     }
-
+    select:hover, button:hover { border-color: var(--gold); }
     .toolbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .tabs {
-      display: inline-flex; background: #0f1117; padding: 5px; border-radius: 14px;
-      border: 1px solid var(--border); gap: 4px;
-    }
-    .tab-btn {
-      background: transparent; color: var(--muted); border: none; padding: 9px 18px;
-      border-radius: 10px; font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
-    .tab-btn:hover { color: var(--text); }
+    .tabs, .actions { display: flex; gap: 8px; }
     .tab-btn.active {
-      background: var(--gold-bg); color: #18181b; box-shadow: 0 2px 10px rgba(245, 196, 81, 0.3);
+      background: var(--gold);
+      color: #0b0d12;
+      border-color: var(--gold);
     }
-
-    .actions { display: flex; gap: 8px; align-items: center; }
-    .btn-outline {
-      background: var(--panel-2); color: var(--text); border: 1px solid rgba(255,255,255,0.14);
-      padding: 9px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
-    .btn-outline:hover { background: #262b38; }
-
-    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+    th, td {
+      padding: 13px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th:first-child, td:first-child { text-align: left; }
     th {
-      background: #10131a; color: var(--muted); font-size: 0.82rem; font-weight: 700;
-      padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border);
+      background: #10131b;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
     }
-    th:first-child { text-align: left; width: 115px; }
-    th.col-1 { color: var(--gold); }
-
-    td {
-      padding: 15px 16px; border-bottom: 1px solid var(--border);
-      text-align: right; vertical-align: middle; font-variant-numeric: tabular-nums;
+    th.col-top1 { color: var(--gold); }
+    th.col-uprize, td.col-uprize {
+      background: rgba(245, 185, 66, 0.06);
     }
-    td:first-child { text-align: left; }
-    tr:last-child td { border-bottom: none; }
-    tr.row-live { background: rgba(245, 196, 81, 0.05); }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
-    .moc-date { font-size: 1.02rem; font-weight: 800; color: #f9fafb; }
-    .moc-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    th.col-uprize { color: var(--gold); font-weight: 700; }
+    tr:hover td { background: var(--card-hover); }
+    .time-main { font-size: 14px; font-weight: 700; }
+    .time-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .live-pill {
-      display: inline-block; margin-top: 4px; background: rgba(16, 185, 129, 0.18);
-      color: var(--green); border: 1px solid rgba(16, 185, 129, 0.4);
-      font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 5px;
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
-
-    .val-total { font-size: 1.08rem; font-weight: 800; color: #ffffff; }
-    .val-delta { font-size: 0.86rem; font-weight: 700; margin-top: 3px; }
+    .vote-val { font-size: 15px; font-weight: 700; }
+    .gain-val { font-size: 12px; font-weight: 600; margin-top: 2px; }
+    .gap-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .gap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .gap-item {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+    }
+    .gap-tag { color: var(--muted); font-size: 11px; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
-    .zero { color: var(--muted); }
-
-    .footer-note {
-      margin-top: 14px; font-size: 0.78rem; color: var(--muted);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    .neu { color: var(--muted); }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="top-header">
-      <div class="title-area">
-        <h1 id="mainTitle">Lịch sử từng mốc 24 giờ</h1>
-        <div class="vs-line" id="vsLine">Đang tải dữ liệu từ máy chủ...</div>
+  <div class="panel">
+    <div class="header">
+      <div>
+        <h1 id="pageTitle">Lịch sử từng mốc 1 phút</h1>
+        <div class="sub-line" id="subSummary">Đang tải bảng xếp hạng...</div>
       </div>
-      <div class="award-picker">
-        <select id="awardSelect" onchange="loadData()">
-          <optgroup label="WeYoung Culture & Trends Awards">
-            <option value="26" selected>WeYoung Artist</option>
-            <option value="25">WeYoung Icon</option>
-            <option value="27">Best Fandom Forever</option>
-            <option value="28">Best FanMeeting Of The Year</option>
-            <option value="29">Iconic Solo Concert</option>
-            <option value="30">Viral Hit Of The Year</option>
-            <option value="31">The Hit Maker Crew</option>
-            <option value="32">Young Slang</option>
-            <option value="33">Best Brand Ambassador</option>
-            <option value="34">Campaign Of The Generation</option>
-            <option value="35">Generation Brand Of The Year</option>
-            <option value="36">Super App Of The Generation</option>
-            <option value="37">Aura Brand Of The Generation</option>
-            <option value="38">Vehicle Of The Generation</option>
-          </optgroup>
-          <optgroup label="WeYoung Impact Awards">
-            <option value="41">Thanh Niên Kiến Quốc</option>
-            <option value="42">Khí Chất Thế Hệ</option>
-          </optgroup>
-        </select>
-      </div>
+      <select id="awardSelect"></select>
     </div>
 
     <div class="toolbar">
       <div class="tabs">
-        <button class="tab-btn" data-mode="1m" onclick="setMode('1m')">1 phút</button>
-        <button class="tab-btn" data-mode="1h" onclick="setMode('1h')">1 giờ</button>
-        <button class="tab-btn active" data-mode="24h" onclick="setMode('24h')">24 giờ</button>
+        <button class="tab-btn active" data-mode="1m">1 phút</button>
+        <button class="tab-btn" data-mode="1h">1 giờ</button>
+        <button class="tab-btn" data-mode="24h">24 giờ</button>
       </div>
       <div class="actions">
-        <button class="btn-outline" onclick="loadData()">Làm mới</button>
-        <button class="btn-outline" id="copyCsvBtn" onclick="copyCSV()">Copy CSV</button>
+        <button id="refreshBtn">Làm mới</button>
+        <button id="csvBtn">Copy CSV</button>
       </div>
     </div>
 
@@ -161,216 +197,243 @@
       </table>
     </div>
 
-    <div class="footer-note">
-      <span>* Khung 24 giờ tính theo ngày bình chọn WeYoung (chốt mốc lúc 01:00 sáng sau giờ nghỉ 00:00 – 01:00).</span>
-      <span id="lastSync">Tự động cập nhật mỗi 30 giây</span>
+    <div class="footer">
+      <div>* Khung 24 giờ tính theo ngày bình chọn WeYoung (chốt mốc lúc 01:00 sáng sau giờ nghỉ 00:00 – 01:00).</div>
+      <div id="statusText">Đang tải...</div>
     </div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://jggmwyjisgajeeosuemq.supabase.co";
-    const SUPABASE_ANON = "sb_publishable_H8Un_zfq-DzAu2255hEIQA_x7bD16sU";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnZ213eWppc2dhamVlb3N1ZW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzIxMDEsImV4cCI6MjExMjcwODEwMX0.v5JoDEvKWB-hCmGuSzI7FI-goGrddJLo4jrQ7PRwLdY";
 
-    let currentMode = "24h";
-    let rawSnapshots = [];
-    let currentRows = [];
-    let currentTop5Meta = [];
+    const AWARDS = [
+      { id: "25", name: "WeYoung Artist" },
+      { id: "26", name: "Rising Artist" },
+      { id: "27", name: "Hit of the Year" },
+      { id: "28", name: "Album / EP of the Year" },
+      { id: "29", name: "MV of the Year" },
+      { id: "30", name: "Best Performance" },
+      { id: "31", name: "Super Fans" },
+      { id: "32", name: "Iconic Fandom" },
+      { id: "33", name: "Best Brand Collaboration" },
+      { id: "34", name: "Young Fashion Icon" },
+      { id: "35", name: "Trending Creator" },
+      { id: "36", name: "Inspiring Young Face" },
+      { id: "37", name: "Best Entertainment Show" },
+      { id: "38", name: "Best Film / Series" },
+      { id: "41", name: "Community Project" },
+      { id: "42", name: "Best Newcomer" }
+    ];
 
-    const fmt = n => Number(n).toLocaleString("vi-VN");
-    const fmtSigned = n => (n > 0 ? "+" : "") + Number(n).toLocaleString("vi-VN");
+    const HIGHLIGHT_NAMES = ["uprize", "bex", "o.d", "ducduy", "đức duy"];
 
-    // Chuyển giờ UTC sang giờ Việt Nam (UTC+7)
-    function toVN(isoStr) {
-      return new Date(new Date(isoStr).getTime() + 7 * 3600 * 1000);
-    }
+    let currentAward = "25";
+    let currentMode = "1m";
+    let exportRows = [];
 
-    function pad2(n) { return String(n).padStart(2, "0"); }
+    const awardSelect = document.getElementById("awardSelect");
+    AWARDS.forEach(a => {
+      const opt = document.createElement("option");
+      opt.value = a.id;
+      opt.textContent = a.name;
+      awardSelect.appendChild(opt);
+    });
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
+    awardSelect.addEventListener("change", () => {
+      currentAward = awardSelect.value;
+      loadData();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        const label = currentMode === "1m" ? "1 phút" : currentMode === "1h" ? "1 giờ" : "24 giờ";
+        document.getElementById("pageTitle").textContent = `Lịch sử từng mốc ${label}`;
+        loadData();
       });
-      const label = mode === "1m" ? "1 phút" : mode === "1h" ? "1 giờ" : "24 giờ";
-      document.getElementById("mainTitle").innerText = `Lịch sử từng mốc ${label}`;
-      buildAndRender();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    document.getElementById("csvBtn").addEventListener("click", copyCSV);
+
+    const fmt = n => new Intl.NumberFormat("vi-VN").format(Math.round(n || 0));
+    const fmtSign = n => (n > 0 ? `+${fmt(n)}` : n < 0 ? `-${fmt(Math.abs(n))}` : "0");
+    const clsSign = n => (n > 0 ? "pos" : n < 0 ? "neg" : "neu");
+
+    function toVN(iso) {
+      const d = new Date(new Date(iso).getTime() + 7 * 3600 * 1000);
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      const dd = String(d.getUTCDate()).padStart(2, "0");
+      const mo = String(d.getUTCMonth() + 1).padStart(2, "0");
+      return { hhmm: `${hh}:${mm}`, ddmm: `${dd}/${mo}`, hourKey: `${dd}/${mo} ${hh}:00` };
     }
+
+    function bucketRows(raw, mode) {
+      const sorted = [...raw].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+      const map = new Map();
+      sorted.forEach(r => {
+        const p = toVN(r.created_at);
+        if (mode === "1m") map.set(`${p.ddmm} ${p.hhmm}`, r);
+        else if (mode === "1h") map.set(p.hourKey, r);
+        else {
+          const s = new Date(new Date(r.created_at).getTime() + 6 * 3600 * 1000);
+          const dd = String(s.getUTCDate()).padStart(2, "0");
+          const mo = String(s.getUTCMonth() + 1).padStart(2, "0");
+          map.set(`${dd}/${mo}`, r);
+        }
+      });
+      const limit = mode === "1m" ? 30 : mode === "1h" ? 24 : 14;
+      return Array.from(map.values()).slice(-limit);
+    }
+
+    const isUprizeTeam = name => HIGHLIGHT_NAMES.some(k => (name || "").toLowerCase().includes(k));
 
     async function loadData() {
-      const awardId = document.getElementById("awardSelect").value;
-      // Lấy tối đa 3000 bản ghi gần nhất (khoảng 2 ngày dữ liệu từng phút)
-      const url = `${SUPABASE_URL}/rest/v1/vote_snapshots?award_id=eq.${awardId}&select=created_at,top5&order=created_at.desc&limit=3000`;
-
       try {
+        const url = `${SUPABASE_URL}/rest/v1/vote_snapshots?award_id=eq.${currentAward}&select=created_at,top5&order=created_at.desc&limit=1500`;
         const res = await fetch(url, {
-          headers: {
-            "apikey": SUPABASE_ANON,
-            "Authorization": `Bearer ${SUPABASE_ANON}`
-          }
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
         });
         const data = await res.json();
-        rawSnapshots = Array.isArray(data) ? data : [];
-        buildAndRender();
-        document.getElementById("lastSync").innerText =
-          `Cập nhật lúc ${new Date().toLocaleTimeString("vi-VN")} • Tự động mỗi 30s`;
-      } catch (e) {
-        document.getElementById("vsLine").innerText = "Lỗi tải dữ liệu: " + e.message;
-      }
-    }
-
-    // Xác định khóa nhóm (bucket) theo giờ VN
-    function getBucketKey(vnDate, mode) {
-      const y = vnDate.getUTCFullYear();
-      const m = pad2(vnDate.getUTCMonth() + 1);
-      const d = pad2(vnDate.getUTCDate());
-      const h = pad2(vnDate.getUTCHours());
-      const min = pad2(vnDate.getUTCMinutes());
-
-      if (mode === "1m") return `${y}-${m}-${d} ${h}:${min}`;
-      if (mode === "1h") return `${y}-${m}-${d} ${h}:00`;
-      // Mode 24h: Ngày bình chọn tính từ 01:00 hôm nay đến 00:59 hôm sau
-      const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
-      const sy = shifted.getUTCFullYear();
-      const sm = pad2(shifted.getUTCMonth() + 1);
-      const sd = pad2(shifted.getUTCDate());
-      return `${sy}-${sm}-${sd}`;
-    }
-
-    function formatBucketLabel(vnDate, mode, isLive) {
-      const d = pad2(vnDate.getUTCDate());
-      const m = pad2(vnDate.getUTCMonth() + 1);
-      const h = pad2(vnDate.getUTCHours());
-      const min = pad2(vnDate.getUTCMinutes());
-
-      if (mode === "1m") {
-        return { top: `${h}:${min}`, sub: isLive ? "LIVE" : `${d}/${m}` };
-      }
-      if (mode === "1h") {
-        return { top: `${h}:00`, sub: isLive ? "LIVE" : `${d}/${m}` };
-      }
-      const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
-      return {
-        top: `${pad2(shifted.getUTCDate())}/${pad2(shifted.getUTCMonth() + 1)}`,
-        sub: isLive ? "LIVE" : "01:00"
-      };
-    }
-
-    function buildAndRender() {
-      const thead = document.getElementById("tableHead");
-      const tbody = document.getElementById("tableBody");
-      const vsLine = document.getElementById("vsLine");
-
-      if (!rawSnapshots.length) {
-        vsLine.innerText = "Chưa có dữ liệu trong kho. Hãy đợi bot chạy vài phút rồi bấm Làm mới.";
-        thead.innerHTML = "";
-        tbody.innerHTML = "";
-        return;
-      }
-
-      // Lấy danh sách Top 5 mới nhất làm chuẩn cột
-      const latest = rawSnapshots[0];
-      currentTop5Meta = latest.top5.slice(0, 5);
-
-      const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
-      const isClosed = vnNow.getUTCHours() === 0;
-      const top1 = currentTop5Meta[0];
-      const top2 = currentTop5Meta[1];
-
-      vsLine.innerHTML = `
-        <strong style="color:#fff">${top1 ? top1.name : ""}</strong> (#1)
-        <span class="vs-badge">VS</span>
-        <strong style="color:#fff">${top2 ? top2.name : ""}</strong> (#2) •
-        ${isClosed
-          ? `<span class="status-closed">Đang đóng cổng vote (00:00 – 01:00)</span>`
-          : `<span class="status-live">Đang dẫn đầu • Mở cổng vote</span>`}
-      `;
-
-      // Gom các snapshot theo bucket (rawSnapshots đang sắp xếp mới nhất -> cũ nhất)
-      const buckets = [];
-      const seen = new Map();
-
-      for (const snap of rawSnapshots) {
-        const vn = toVN(snap.created_at);
-        const key = getBucketKey(vn, currentMode);
-        if (!seen.has(key)) {
-          const item = { key, vn, latestSnap: snap };
-          seen.set(key, item);
-          buckets.push(item);
+        if (!Array.isArray(data) || !data.length) {
+          document.getElementById("statusText").textContent = "Chưa có dữ liệu.";
+          return;
         }
+
+        const series = bucketRows(data, currentMode);
+        const latestTop5 = series[series.length - 1].top5 || [];
+        renderTable(series, latestTop5);
+
+        const now = toVN(new Date().toISOString());
+        const sec = String(new Date().getSeconds()).padStart(2, "0");
+        document.getElementById("statusText").textContent = `Cập nhật lúc ${now.hhmm}:${sec} • Tự động mỗi 30s`;
+      } catch (e) {
+        document.getElementById("statusText").textContent = "Lỗi kết nối dữ liệu.";
+      }
+    }
+
+    function renderTable(series, latestTop5) {
+      // Dòng trạng thái tổng quan phía trên
+      const uIdx = latestTop5.findIndex(c => isUprizeTeam(c.name));
+      const subEl = document.getElementById("subSummary");
+      if (uIdx !== -1) {
+        const u = latestTop5[uIdx];
+        const above = uIdx > 0 ? latestTop5[uIdx - 1] : null;
+        const below = uIdx < latestTop5.length - 1 ? latestTop5[uIdx + 1] : null;
+        const aboveTxt = above ? `Kém #${uIdx} ${above.name}: <strong>${fmt(above.votes - u.votes)}</strong>` : "Đang dẫn đầu #1";
+        const belowTxt = below ? ` • Hơn #${uIdx + 2} ${below.name}: <strong>${fmt(u.votes - below.votes)}</strong>` : "";
+        subEl.innerHTML = `<strong style="color:var(--gold)">${u.name}</strong> (#${uIdx + 1}) <span class="vs-badge">GAP</span> ${aboveTxt}${belowTxt} • <span class="status-dot">Mở cổng vote</span>`;
+      } else if (latestTop5.length >= 2) {
+        subEl.innerHTML = `<strong>${latestTop5[0].name}</strong> (#1) <span class="vs-badge">VS</span> <strong>${latestTop5[1].name}</strong> (#2) • <span class="status-dot">Đang dẫn đầu • Mở cổng vote</span>`;
       }
 
-      // Tính toán từng dòng (tối đa 30 mốc gần nhất)
-      const displayBuckets = buckets.slice(0, 30);
-      currentRows = displayBuckets.map((b, idx) => {
-        const prevBucket = buckets[idx + 1]; // Mốc ngay trước đó
-        const label = formatBucketLabel(b.vn, currentMode, idx === 0);
-
-        const candCols = currentTop5Meta.map(meta => {
-          const curObj = b.latestSnap.top5.find(x => x.id === meta.id);
-          const curVotes = curObj ? curObj.votes : 0;
-          let delta = 0;
-          if (prevBucket) {
-            const prevObj = prevBucket.latestSnap.top5.find(x => x.id === meta.id);
-            const prevVotes = prevObj ? prevObj.votes : curVotes;
-            delta = curVotes - prevVotes;
-          }
-          return { name: meta.name, votes: curVotes, delta };
-        });
-
-        const gapVotes = candCols.length >= 2 ? candCols[0].votes - candCols[1].votes : 0;
-        const gapDelta = candCols.length >= 2 ? candCols[0].delta - candCols[1].delta : 0;
-
-        return { label, isLive: idx === 0, candCols, gapVotes, gapDelta };
-      });
-
-      // Render Header
-      thead.innerHTML = `
+      // Header bảng
+      document.getElementById("tableHead").innerHTML = `
         <tr>
           <th>Mốc</th>
-          ${currentTop5Meta.map((c, i) => `<th class="${i === 0 ? "col-1" : ""}">#${i + 1} ${c.name}</th>`).join("")}
-          <th>Gap (#1 vs #2)</th>
+          ${latestTop5.map((c, i) => {
+            const cls = isUprizeTeam(c.name) ? "col-uprize" : (i === 0 ? "col-top1" : "");
+            return `<th class="${cls}">#${i + 1} ${c.name}</th>`;
+          }).join("")}
+          <th>Gap các hạng Top 5</th>
         </tr>
       `;
 
-      // Render Body
-      tbody.innerHTML = currentRows.map(r => `
-        <tr class="${r.isLive ? "row-live" : ""}">
-          <td>
-            <div class="moc-date">${r.label.top}</div>
-            ${r.label.sub === "LIVE"
-              ? `<span class="live-pill">LIVE</span>`
-              : `<div class="moc-sub">${r.label.sub}</div>`}
-          </td>
-          ${r.candCols.map(c => `
-            <td>
-              <div class="val-total">${fmt(c.votes)}</div>
-              <div class="val-delta ${c.delta > 0 ? "pos" : "zero"}">${fmtSigned(c.delta)}</div>
+      const reversed = [...series].reverse();
+      exportRows = [];
+
+      document.getElementById("tableBody").innerHTML = reversed.map((row, idx) => {
+        const prevRow = reversed[idx + 1] || null;
+        const p = toVN(row.created_at);
+        const timeStr = currentMode === "24h" ? p.ddmm : p.hhmm;
+
+        // Sắp xếp thứ hạng thực tế tại mốc thời gian đó để tính Gap chính xác giữa các hạng 1-2, 2-3, 3-4, 4-5
+        const rankedAtTime = [...(row.top5 || [])].sort((a, b) => b.votes - a.votes);
+        const prevRanked = prevRow ? [...(prevRow.top5 || [])].sort((a, b) => b.votes - a.votes) : [];
+
+        // Các cột Top 1 -> Top 5 theo thứ tự cột tiêu đề hiện tại
+        const candCells = latestTop5.map((colCand, colIdx) => {
+          const cur = (row.top5 || []).find(x => String(x.id) === String(colCand.id));
+          const prv = prevRow ? (prevRow.top5 || []).find(x => String(x.id) === String(colCand.id)) : null;
+          const votes = cur ? cur.votes : 0;
+          const gain = (cur && prv) ? cur.votes - prv.votes : 0;
+
+          // Tính chênh lệch với người xếp ngay trên trong bảng
+          let gapAboveHtml = "";
+          if (colIdx > 0) {
+            const aboveColCand = latestTop5[colIdx - 1];
+            const aboveCur = (row.top5 || []).find(x => String(x.id) === String(aboveColCand.id));
+            if (aboveCur && cur) {
+              const diff = cur.votes - aboveCur.votes;
+              gapAboveHtml = `<div class="gap-sub">vs #${colIdx}: <span class="${clsSign(diff)}">${fmtSign(diff)}</span></div>`;
+            }
+          } else {
+            gapAboveHtml = `<div class="gap-sub" style="color:var(--gold)">Dẫn đầu</div>`;
+          }
+
+          const tdCls = isUprizeTeam(colCand.name) ? "col-uprize" : "";
+          return `
+            <td class="${tdCls}">
+              <div class="vote-val">${fmt(votes)}</div>
+              <div class="gain-val ${clsSign(gain)}">${fmtSign(gain)}</div>
+              ${gapAboveHtml}
             </td>
-          `).join("")}
-          <td>
-            <div class="val-total">${fmt(r.gapVotes)}</div>
-            <div class="val-delta ${r.gapDelta > 0 ? "pos" : r.gapDelta < 0 ? "neg" : "zero"}">${fmtSigned(r.gapDelta)}</div>
-          </td>
-        </tr>
-      `).join("");
+          `;
+        }).join("");
+
+        // Cột tổng hợp Gap giữa các cặp hạng liền kề (#1-#2, #2-#3, #3-#4, #4-#5)
+        const pairGaps = [];
+        for (let i = 0; i < rankedAtTime.length - 1; i++) {
+          const gNow = rankedAtTime[i].votes - rankedAtTime[i + 1].votes;
+          let gDelta = 0;
+          if (prevRanked.length > i + 1) {
+            const gPrev = prevRanked[i].votes - prevRanked[i + 1].votes;
+            gDelta = gNow - gPrev; // < 0: hạng dưới rút ngắn khoảng cách; > 0: hạng trên nới rộng
+          }
+          const isUprizePair = isUprizeTeam(rankedAtTime[i].name) || isUprizeTeam(rankedAtTime[i + 1].name);
+          const pairLabel = `#${i + 1}–#${i + 2}`;
+          const deltaHtml = prevRow ? `<span class="${gDelta < 0 ? "pos" : gDelta > 0 ? "neg" : "neu"}" style="font-size:11px;">(${fmtSign(gDelta)})</span>` : "";
+          pairGaps.push(`
+            <div class="gap-item" style="${isUprizePair ? "font-weight:700; color:var(--gold);" : ""}">
+              <span class="gap-tag">${pairLabel}:</span>
+              <span>${fmt(gNow)}</span>
+              ${deltaHtml}
+            </div>
+          `);
+        }
+
+        exportRows.push({
+          time: `${p.ddmm} ${p.hhmm}`,
+          top5: rankedAtTime.map(c => `${c.name}:${c.votes}`).join(" | "),
+          gaps: rankedAtTime.slice(0, -1).map((c, i) => `#${i+1}-#${i+2}:${c.votes - rankedAtTime[i+1].votes}`).join(" | ")
+        });
+
+        return `
+          <tr>
+            <td>
+              <div class="time-main">${timeStr}</div>
+              <div class="time-sub">${p.ddmm}</div>
+              ${idx === 0 ? `<span class="live-pill">LIVE</span>` : ""}
+            </td>
+            ${candCells}
+            <td><div class="gap-list">${pairGaps.join("")}</div></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function copyCSV() {
-      if (!currentRows.length) return;
-      const headers = ["Moc", ...currentTop5Meta.flatMap((c, i) => [`#${i+1} ${c.name} (Tong)`, `#${i+1} ${c.name} (+/-)`]), "Gap", "Gap (+/-)"];
-      const lines = [headers.join(",")];
-
-      currentRows.forEach(r => {
-        const moc = `${r.label.top} (${r.label.sub})`;
-        const cols = r.candCols.flatMap(c => [c.votes, c.delta]);
-        lines.push([`"${moc}"`, ...cols, r.gapVotes, r.gapDelta].join(","));
-      });
-
-      navigator.clipboard.writeText(lines.join("\n")).then(() => {
-        const btn = document.getElementById("copyCsvBtn");
-        btn.innerText = "Đã Copy!";
-        setTimeout(() => btn.innerText = "Copy CSV", 2000);
-      });
+      if (!exportRows.length) return;
+      const csv = "Thoi_gian,Top5_Votes,Gap_cac_hang\n" +
+        exportRows.map(r => `"${r.time}","${r.top5}","${r.gaps}"`).join("\n");
+      navigator.clipboard.writeText(csv);
+      const btn = document.getElementById("csvBtn");
+      btn.textContent = "Đã copy!";
+      setTimeout(() => btn.textContent = "Copy CSV", 1500);
     }
 
     loadData();
