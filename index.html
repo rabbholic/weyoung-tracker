@@ -183,49 +183,65 @@
   <script>
     const SUPABASE_URL = "https://jggmwyjisgajeeosuemq.supabase.co";
     const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnZ213eWppc2dhamVlb3N1ZW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzIxMDEsImV4cCI6MjExMjcwODEwMX0.v5JoDEvKWB-hCmGuSzI7FI-goGrddJLo4jrQ7PRwLdY";
-    const UPRIZE_KEYS = ["uprize", "bex", "o.d", "ducduy", "đức duy"];
+    const UPRIZE_KEYS = ["uprize", "bex", "o.d", "ducduy", "duc duy"];
 
     let currentMode = "1m";
     let rawSnapshots = [];
     let currentRows = [];
     let currentTop5Meta = [];
 
-    const fmt = n => Number(n).toLocaleString("vi-VN");
-    const fmtSigned = n => (n > 0 ? "+" : "") + Number(n).toLocaleString("vi-VN");
-    const isUprize = name => UPRIZE_KEYS.some(k => (name || "").toLowerCase().includes(k));
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("vi-VN");
+    }
+
+    function fmtSigned(n) {
+      const val = Number(n || 0);
+      return (val > 0 ? "+" : "") + val.toLocaleString("vi-VN");
+    }
+
+    function isUprize(name) {
+      const low = (name || "").toLowerCase();
+      return UPRIZE_KEYS.some(function(k) { return low.indexOf(k) !== -1; });
+    }
 
     function toVN(isoStr) {
       return new Date(new Date(isoStr).getTime() + 7 * 3600 * 1000);
     }
 
-    function pad2(n) { return String(n).padStart(2, "0"); }
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
 
     function setMode(mode) {
       currentMode = mode;
-      document.querySelectorAll(".tab-btn").forEach(btn => {
+      document.querySelectorAll(".tab-btn").forEach(function(btn) {
         btn.classList.toggle("active", btn.dataset.mode === mode);
       });
       const label = mode === "1m" ? "1 phút" : mode === "1h" ? "1 giờ" : "24 giờ";
-      document.getElementById("mainTitle").innerText = `Lịch sử từng mốc ${label}`;
+      document.getElementById("mainTitle").innerText = "Lịch sử từng mốc " + label;
       buildAndRender();
     }
 
     async function loadData() {
       const awardId = document.getElementById("awardSelect").value;
-      const url = `${SUPABASE_URL}/rest/v1/vote_snapshots?award_id=eq.${awardId}&select=created_at,top5&order=created_at.desc&limit=3000`;
+      const url = SUPABASE_URL + "/rest/v1/vote_snapshots?award_id=eq." + awardId + "&select=created_at,top5&order=created_at.desc&limit=3000";
 
       try {
         const res = await fetch(url, {
           headers: {
             "apikey": SUPABASE_ANON,
-            "Authorization": `Bearer ${SUPABASE_ANON}`
+            "Authorization": "Bearer " + SUPABASE_ANON
           }
         });
         const data = await res.json();
+        if (!res.ok) {
+          document.getElementById("vsLine").innerText = "Lỗi Supabase (" + res.status + "): " + JSON.stringify(data);
+          return;
+        }
         rawSnapshots = Array.isArray(data) ? data : [];
         buildAndRender();
         document.getElementById("lastSync").innerText =
-          `Cập nhật lúc ${new Date().toLocaleTimeString("vi-VN")} • Tự động mỗi 30s`;
+          "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN") + " • Tự động mỗi 30s";
       } catch (e) {
         document.getElementById("vsLine").innerText = "Lỗi tải dữ liệu: " + e.message;
       }
@@ -238,10 +254,10 @@
       const h = pad2(vnDate.getUTCHours());
       const min = pad2(vnDate.getUTCMinutes());
 
-      if (mode === "1m") return `${y}-${m}-${d} ${h}:${min}`;
-      if (mode === "1h") return `${y}-${m}-${d} ${h}:00`;
+      if (mode === "1m") return y + "-" + m + "-" + d + " " + h + ":" + min;
+      if (mode === "1h") return y + "-" + m + "-" + d + " " + h + ":00";
       const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
-      return `${shifted.getUTCFullYear()}-${pad2(shifted.getUTCMonth() + 1)}-${pad2(shifted.getUTCDate())}`;
+      return shifted.getUTCFullYear() + "-" + pad2(shifted.getUTCMonth() + 1) + "-" + pad2(shifted.getUTCDate());
     }
 
     function formatBucketLabel(vnDate, mode, isLive) {
@@ -250,15 +266,140 @@
       const h = pad2(vnDate.getUTCHours());
       const min = pad2(vnDate.getUTCMinutes());
 
-      if (mode === "1m") return { top: `${h}:${min}`, sub: isLive ? "LIVE" : `${d}/${m}` };
-      if (mode === "1h") return { top: `${h}:00`, sub: isLive ? "LIVE" : `${d}/${m}` };
+      if (mode === "1m") return { top: h + ":" + min, sub: isLive ? "LIVE" : d + "/" + m };
+      if (mode === "1h") return { top: h + ":00", sub: isLive ? "LIVE" : d + "/" + m };
       const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
       return {
-        top: `${pad2(shifted.getUTCDate())}/${pad2(shifted.getUTCMonth() + 1)}`,
+        top: pad2(shifted.getUTCDate()) + "/" + pad2(shifted.getUTCMonth() + 1),
         sub: isLive ? "LIVE" : "01:00"
       };
     }
 
     function buildAndRender() {
       const thead = document.getElementById("tableHead");
-      const tbody = document.getElementBy
+      const tbody = document.getElementById("tableBody");
+      const vsLine = document.getElementById("vsLine");
+
+      if (!rawSnapshots.length) {
+        vsLine.innerText = "Chưa có dữ liệu trong kho cho hạng mục này. Hãy đợi bot chạy vài phút rồi bấm Làm mới.";
+        thead.innerHTML = "";
+        tbody.innerHTML = "";
+        return;
+      }
+
+      const latest = rawSnapshots[0];
+      currentTop5Meta = (latest.top5 || []).slice(0, 5);
+
+      const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
+      const isClosed = vnNow.getUTCHours() === 0;
+      const statusHtml = isClosed
+        ? '<span class="status-closed">Đang đóng cổng vote (00:00 – 01:00)</span>'
+        : '<span class="status-live">Mở cổng vote</span>';
+
+      const uIdx = currentTop5Meta.findIndex(function(c) { return isUprize(c.name); });
+      if (uIdx !== -1) {
+        const u = currentTop5Meta[uIdx];
+        const above = uIdx > 0 ? currentTop5Meta[uIdx - 1] : null;
+        const below = uIdx < currentTop5Meta.length - 1 ? currentTop5Meta[uIdx + 1] : null;
+        const aboveTxt = above ? ("Kém #" + uIdx + " " + above.name + ': <strong style="color:#fff">' + fmt(above.votes - u.votes) + "</strong>") : "Đang dẫn đầu #1";
+        const belowTxt = below ? (" • Hơn #" + (uIdx + 2) + " " + below.name + ': <strong style="color:#fff">' + fmt(u.votes - below.votes) + "</strong>") : "";
+        vsLine.innerHTML = '<strong style="color:var(--gold)">' + u.name + '</strong> (#' + (uIdx + 1) + ') <span class="vs-badge">GAP</span> ' + aboveTxt + belowTxt + ' • ' + statusHtml;
+      } else {
+        const top1 = currentTop5Meta[0];
+        const top2 = currentTop5Meta[1];
+        vsLine.innerHTML =
+          '<strong style="color:#fff">' + (top1 ? top1.name : "") + '</strong> (#1) ' +
+          '<span class="vs-badge">VS</span> ' +
+          '<strong style="color:#fff">' + (top2 ? top2.name : "") + '</strong> (#2) • ' + statusHtml;
+      }
+
+      const buckets = [];
+      const seen = new Map();
+
+      for (let s = 0; s < rawSnapshots.length; s++) {
+        const snap = rawSnapshots[s];
+        const vn = toVN(snap.created_at);
+        const key = getBucketKey(vn, currentMode);
+        if (!seen.has(key)) {
+          const item = { key: key, vn: vn, latestSnap: snap };
+          seen.set(key, item);
+          buckets.push(item);
+        }
+      }
+
+      const displayBuckets = buckets.slice(0, 30);
+      currentRows = displayBuckets.map(function(b, idx) {
+        const prevBucket = buckets[idx + 1];
+        const label = formatBucketLabel(b.vn, currentMode, idx === 0);
+
+        const candCols = currentTop5Meta.map(function(meta, colIdx) {
+          const curObj = b.latestSnap.top5.find(function(x) { return x.id === meta.id; });
+          const curVotes = curObj ? curObj.votes : 0;
+          let delta = 0;
+          if (prevBucket) {
+            const prevObj = prevBucket.latestSnap.top5.find(function(x) { return x.id === meta.id; });
+            const prevVotes = prevObj ? prevObj.votes : curVotes;
+            delta = curVotes - prevVotes;
+          }
+
+          let gapToAbove = null;
+          if (colIdx > 0) {
+            const aboveMeta = currentTop5Meta[colIdx - 1];
+            const aboveObj = b.latestSnap.top5.find(function(x) { return x.id === aboveMeta.id; });
+            if (aboveObj && curObj) {
+              gapToAbove = curVotes - aboveObj.votes;
+            }
+          }
+
+          return { name: meta.name, votes: curVotes, delta: delta, gapToAbove: gapToAbove };
+        });
+
+        const rankedNow = b.latestSnap.top5.slice().sort(function(a, b) { return b.votes - a.votes; }).slice(0, 5);
+        const rankedPrev = prevBucket
+          ? prevBucket.latestSnap.top5.slice().sort(function(a, b) { return b.votes - a.votes; }).slice(0, 5)
+          : [];
+
+        const pairGaps = [];
+        for (let i = 0; i < rankedNow.length - 1; i++) {
+          const gapNow = rankedNow[i].votes - rankedNow[i + 1].votes;
+          let gapChange = 0;
+          if (rankedPrev.length > i + 1) {
+            const gapPrev = rankedPrev[i].votes - rankedPrev[i + 1].votes;
+            gapChange = gapNow - gapPrev;
+          }
+          pairGaps.push({
+            pair: "#" + (i + 1) + " - #" + (i + 2),
+            gap: gapNow,
+            change: gapChange,
+            highlight: isUprize(rankedNow[i].name) || isUprize(rankedNow[i + 1].name)
+          });
+        }
+
+        return { label: label, isLive: idx === 0, candCols: candCols, pairGaps: pairGaps };
+      });
+
+      thead.innerHTML =
+        "<tr><th>Mốc</th>" +
+        currentTop5Meta.map(function(c, i) {
+          const cls = isUprize(c.name) ? "col-uprize" : (i === 0 ? "col-1" : "");
+          return '<th class="' + cls + '">#' + (i + 1) + " " + c.name + "</th>";
+        }).join("") +
+        "<th>Gap các hạng Top 5</th></tr>";
+
+      tbody.innerHTML = currentRows.map(function(r) {
+        const timeCell = r.label.sub === "LIVE"
+          ? '<span class="live-pill">LIVE</span>'
+          : '<div class="moc-sub">' + r.label.sub + "</div>";
+
+        const candCells = r.candCols.map(function(c, i) {
+          const tdCls = isUprize(c.name) ? "col-uprize" : "";
+          const deltaCls = c.delta > 0 ? "pos" : "zero";
+          let gapLine = '<div class="val-gap-sub" style="color:var(--gold)">Dẫn đầu</div>';
+          if (i > 0 && c.gapToAbove !== null) {
+            const gCls = c.gapToAbove < 0 ? "neg" : "pos";
+            gapLine = '<div class="val-gap-sub">vs #' + i + ': <span class="' + gCls + '">' + fmtSigned(c.gapToAbove) + "</span></div>";
+          }
+          return '<td class="' + tdCls + '">' +
+            '<div class="val-total">' + fmt(c.votes) + "</div>" +
+            '<div class="val-delta ' + deltaCls + '">' + fmtSigned(c.delta) + "</div>" +
+            gapLine +
