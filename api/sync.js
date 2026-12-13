@@ -5,7 +5,7 @@ export default async function handler(req, res) {
   const AWARDS = ["25","26","27","28","29","30","31","32","33","34","35","36","37","38","41","42"];
   const BASE = "https://voting.net-solutions.vn/voting-backend/v1/vote/IjxdmHfe/final-candidates-count";
   const SUPABASE_URL = "https://jggmwyjisgajeeosuemq.supabase.co";
-  const SUPABASE_KEY = "sb_secret_KGr1rrXihFgnM8E5vPSspA_dUlJPz9n";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnZ213eWppc2dhamVlb3N1ZW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzIxMDEsImV4cCI6MjExMjcwODEwMX0.v5JoDEvKWB-hCmGuSzI7FI-goGrddJLo4jrQ7PRwLdY";
 
   const rows = [];
   for (const id of AWARDS) {
@@ -36,6 +36,7 @@ export default async function handler(req, res) {
     method: "POST",
     headers: {
       "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
       "Content-Type": "application/json",
       "Prefer": "return=minimal"
     },
