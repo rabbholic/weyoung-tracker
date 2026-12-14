@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WeYoung Awards 2026 — Live Vote Tracker</title>
+  <title>RIZER TRACKER — WeYoung Awards 2026</title>
   <style>
     :root {
-      --bg: #f1f7fd;
+      --bg: #f4f9fd;
       --panel: #ffffff;
-      --panel-2: #f8fbff;
-      --baby-blue: #dbeafe;
-      --baby-blue-strong: #bae6fd;
-      --baby-border: #93c5fd;
+      --panel-2: #f0f8ff;
+      --rizer-blue: #89CFF0;
+      --rizer-blue-soft: #e2f4ff;
+      --rizer-border: #6cbce6;
       --border: #e2e8f0;
-      --navy: #0f294a;
+      --navy: #0d2a4a;
       --blue-accent: #0284c7;
-      --muted: #64748b;
+      --muted: #5e6e82;
+      --gold: #f59e0b;
       --green: #059669;
       --red: #dc2626;
     }
@@ -23,72 +24,95 @@
     body { background: var(--bg); color: var(--navy); padding: 18px; max-width: 1180px; margin: 0 auto; }
 
     .card {
-      background: var(--panel); border: 1px solid var(--baby-border);
-      border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(15, 41, 74, 0.06);
+      background: var(--panel); border: 1.5px solid var(--rizer-border);
+      border-radius: 18px; padding: 22px; box-shadow: 0 8px 24px rgba(137, 207, 240, 0.18);
     }
 
     .top-header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
-      gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .title-area h1 { font-size: 1.48rem; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+    .title-area h1 { font-size: 1.44rem; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
     .vs-line {
-      margin-top: 6px; font-size: 0.92rem; color: var(--muted);
+      margin-top: 7px; font-size: 0.92rem; color: var(--muted);
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
+    .target-pill {
+      background: var(--rizer-blue); color: var(--navy); font-weight: 800;
+      padding: 2px 10px; border-radius: 8px; border: 1px solid var(--rizer-border);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
     .vs-badge {
-      background: var(--baby-blue); color: var(--navy); font-size: 0.72rem; font-weight: 800;
-      padding: 2px 8px; border-radius: 6px; border: 1px solid var(--baby-border);
+      background: var(--rizer-blue-soft); color: var(--navy); font-size: 0.72rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 6px; border: 1px solid var(--rizer-border);
     }
     .status-live { color: var(--green); font-weight: 700; }
     .status-closed { color: var(--blue-accent); font-weight: 700; }
 
     .award-picker select {
-      background: var(--baby-blue); color: var(--navy); border: 1px solid var(--baby-border);
-      padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700;
-      cursor: pointer; outline: none; min-width: 245px;
+      background: var(--rizer-blue); color: var(--navy); border: 1.5px solid var(--rizer-border);
+      padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 800;
+      cursor: pointer; outline: none; min-width: 260px;
+    }
+    .award-picker select option {
+      background: #ffffff; color: var(--navy); font-weight: 600;
     }
 
     .toolbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 18px;
+      gap: 12px; margin-bottom: 14px;
     }
     .left-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .tabs {
       display: inline-flex; background: var(--panel-2); padding: 4px; border-radius: 14px;
-      border: 1px solid var(--border); gap: 4px;
+      border: 1px solid var(--rizer-border); gap: 4px;
     }
     .tab-btn, .view-btn {
       background: transparent; color: var(--muted); border: none; padding: 8px 14px;
       border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: 0.15s;
     }
-    .tab-btn:hover, .view-btn:hover { color: var(--navy); background: rgba(186, 230, 253, 0.35); }
+    .tab-btn:hover, .view-btn:hover { color: var(--navy); background: var(--rizer-blue-soft); }
     .tab-btn.active {
-      background: var(--baby-blue-strong); color: var(--navy);
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.18);
+      background: var(--rizer-blue); color: var(--navy);
+      box-shadow: 0 2px 6px rgba(137, 207, 240, 0.45);
     }
     .view-btn.active {
-      background: var(--baby-blue); color: var(--blue-accent);
-      border: 1px solid var(--baby-border);
+      background: var(--rizer-blue); color: var(--navy);
+      border: 1px solid var(--rizer-border);
     }
 
     .actions { display: flex; gap: 8px; align-items: center; }
     .btn-outline {
-      background: var(--panel); color: var(--navy); border: 1px solid var(--baby-border);
+      background: var(--panel); color: var(--navy); border: 1.5px solid var(--rizer-border);
       padding: 9px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
     }
-    .btn-outline:hover { background: var(--baby-blue); }
+    .btn-outline:hover { background: var(--rizer-blue-soft); }
 
-    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--baby-border); }
+    .guide-box {
+      background: #f0f9ff; border: 1px dashed var(--rizer-border);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+      font-size: 0.82rem; color: var(--navy); line-height: 1.5;
+    }
+    .guide-title { font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 14px; }
+    .guide-item { display: flex; align-items: flex-start; gap: 6px; }
+    .guide-tag {
+      background: var(--rizer-blue); color: var(--navy); font-weight: 800;
+      font-size: 0.72rem; padding: 1px 6px; border-radius: 4px; white-space: nowrap;
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1.5px solid var(--rizer-border); }
     table { width: 100%; border-collapse: collapse; min-width: 560px; }
     th {
-      background: var(--baby-blue); color: var(--navy); font-size: 0.84rem; font-weight: 800;
-      padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--baby-border);
+      background: var(--rizer-blue); color: var(--navy); font-size: 0.85rem; font-weight: 800;
+      padding: 14px 16px; text-align: right; border-bottom: 1.5px solid var(--rizer-border);
     }
-    th:first-child { text-align: left; width: 110px; }
-    th.col-1 { color: var(--blue-accent); }
-    th.col-uprize { background: var(--baby-blue-strong); color: var(--navy); }
-    td.col-uprize { background: rgba(186, 230, 253, 0.22); }
+    th:first-child { text-align: left; width: 115px; }
+    th.col-target {
+      background: var(--rizer-border); color: var(--navy);
+      box-shadow: inset 0 -2px 0 var(--navy);
+    }
+    td.col-target { background: rgba(137, 207, 240, 0.16); }
 
     td {
       padding: 14px 16px; border-bottom: 1px solid var(--border);
@@ -96,8 +120,8 @@
     }
     td:first-child { text-align: left; }
     tr:last-child td { border-bottom: none; }
-    tr.row-live { background: rgba(219, 234, 254, 0.28); }
-    tr:hover td { background: rgba(219, 234, 254, 0.42); }
+    tr.row-live { background: rgba(137, 207, 240, 0.1); }
+    tr:hover td { background: rgba(137, 207, 240, 0.2); }
 
     .moc-date { font-size: 1.02rem; font-weight: 800; color: var(--navy); }
     .moc-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
@@ -113,6 +137,7 @@
     .pos { color: var(--green); }
     .neg { color: var(--red); }
     .zero { color: var(--muted); }
+    .star-gold { color: #d97706; font-weight: 900; }
 
     .gap-stack {
       display: flex; flex-direction: column; gap: 3px;
@@ -123,11 +148,18 @@
       color: var(--navy); font-weight: 600;
     }
     .gap-lbl { color: var(--muted); font-size: 0.74rem; }
-    .gap-hl { color: var(--blue-accent); font-weight: 800; }
+    .gap-hl { color: var(--navy); font-weight: 800; }
 
     .footer-note {
-      margin-top: 14px; font-size: 0.78rem; color: var(--muted);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 14px; font-size: 0.79rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 10px; line-height: 1.55;
+    }
+    .footer-rules div strong { color: var(--navy); }
+    .brand-sign {
+      background: var(--rizer-blue-soft); color: var(--navy);
+      border: 1px solid var(--rizer-border); padding: 5px 12px;
+      border-radius: 999px; font-weight: 800; font-size: 0.8rem; white-space: nowrap;
     }
   </style>
 </head>
@@ -135,31 +167,17 @@
   <div class="card">
     <div class="top-header">
       <div class="title-area">
-        <h1 id="mainTitle">Lịch sử từng mốc 1 phút</h1>
+        <h1 id="mainTitle">RIZER TRACKER - WeYoung Artist</h1>
         <div class="vs-line" id="vsLine">Đang tải dữ liệu từ máy chủ...</div>
       </div>
       <div class="award-picker">
-        <select id="awardSelect" onchange="loadData()">
-          <optgroup label="WeYoung Culture & Trends Awards">
-            <option value="26" selected>WeYoung Artist</option>
-            <option value="25">WeYoung Icon</option>
-            <option value="27">Best Fandom Forever</option>
-            <option value="28">Best FanMeeting Of The Year</option>
-            <option value="29">Iconic Solo Concert</option>
-            <option value="30">Viral Hit Of The Year</option>
-            <option value="31">The Hit Maker Crew</option>
-            <option value="32">Young Slang</option>
-            <option value="33">Best Brand Ambassador</option>
-            <option value="34">Campaign Of The Generation</option>
-            <option value="35">Generation Brand Of The Year</option>
-            <option value="36">Super App Of The Generation</option>
-            <option value="37">Aura Brand Of The Generation</option>
-            <option value="38">Vehicle Of The Generation</option>
-          </optgroup>
-          <optgroup label="WeYoung Impact Awards">
-            <option value="41">Thanh Niên Kiến Quốc</option>
-            <option value="42">Khí Chất Thế Hệ</option>
-          </optgroup>
+        <select id="awardSelect" onchange="onAwardChange()">
+          <option value="26" selected>WeYoung Artist</option>
+          <option value="33">Best Brand Ambassador</option>
+          <option value="27">Best Fandom Forever</option>
+          <option value="28">Best FanMeeting Of The Year</option>
+          <option value="34">Campaign Of The Generation</option>
+          <option value="36">Super App Of The Generation</option>
         </select>
       </div>
     </div>
@@ -169,17 +187,39 @@
         <div class="tabs">
           <button class="tab-btn active" data-mode="1m" onclick="setMode('1m')">1 phút</button>
           <button class="tab-btn" data-mode="1h" onclick="setMode('1h')">1 giờ</button>
+          <button class="tab-btn" data-mode="12h" onclick="setMode('12h')">12 giờ</button>
           <button class="tab-btn" data-mode="24h" onclick="setMode('24h')">24 giờ</button>
         </div>
-        <div class="tabs">
+        <div class="tabs" id="viewTabs">
           <button class="view-btn active" data-view="all" onclick="setView('all')">Tất cả Top 5</button>
-          <button class="view-btn" data-view="top34" onclick="setView('top34')">Chỉ Top 3–4</button>
-          <button class="view-btn" data-view="focus" onclick="setView('focus')">Chỉ UPRIZE &amp; sát cạnh</button>
+          <button class="view-btn" id="focusBtn" data-view="focus" onclick="setView('focus')">Chỉ UPRIZE &amp; sát cạnh</button>
         </div>
       </div>
       <div class="actions">
         <button class="btn-outline" onclick="loadData()">Làm mới</button>
         <button class="btn-outline" id="copyCsvBtn" onclick="copyCSV()">Copy CSV</button>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <div class="guide-title">💡 HƯỚNG DẪN XEM BẢNG TRACKING:</div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <span class="guide-tag">Khung giờ</span>
+          <span>Chọn <strong>1 phút / 1 giờ / 12 giờ / 24 giờ</strong> để xem tốc độ tăng vote theo từng nhịp.</span>
+        </div>
+        <div class="guide-item">
+          <span class="guide-tag">Lọc cột</span>
+          <span>Dùng <strong>Tất cả Top 5</strong> hoặc <strong>Chỉ [Mục tiêu] &amp; sát cạnh</strong> để soi nhanh đối thủ liền kề.</span>
+        </div>
+        <div class="guide-item">
+          <span class="guide-tag">Chỉ số</span>
+          <span><strong>Số đậm:</strong> Tổng vote • <strong>(+/-):</strong> Vote tăng trong mốc • <strong>vs #:</strong> Khoảng cách với hạng trên.</span>
+        </div>
+        <div class="guide-item">
+          <span class="guide-tag">Cột Gap</span>
+          <span>Chênh lệch giữa các hạng liền kề: <strong class="pos">xanh lá</strong> là rút ngắn gap, <strong class="neg">đỏ</strong> là bị nới rộng.</span>
+        </div>
       </div>
     </div>
 
@@ -191,21 +231,47 @@
     </div>
 
     <div class="footer-note">
-      <span>* Khung 24 giờ tính theo ngày bình chọn WeYoung (chốt mốc lúc 01:00 sáng sau giờ nghỉ 00:00 – 01:00).</span>
-      <span id="lastSync">Tự động cập nhật mỗi 30 giây</span>
+      <div class="footer-rules">
+        <div>• <strong>Khung 12 giờ:</strong> Chia theo 2 ca mở cổng trong ngày — <strong>Ca 1 (01:00 – 13:00)</strong> và <strong>Ca 2 (13:00 – 00:00)</strong>, trừ 1 tiếng đóng cổng bảo trì 00:00 – 01:00.</div>
+        <div>• <strong>Khung 24 giờ:</strong> Tính trọn 1 ngày bình chọn WeYoung từ <strong>01:00 sáng hôm nay đến 00:00 đêm</strong> (chốt mốc lúc 01:00 sau giờ nghỉ).</div>
+        <div id="lastSync">Tự động cập nhật mỗi 30 giây</div>
+      </div>
+      <div class="brand-sign">From RIZER to UPRIZE with love ★</div>
     </div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://jggmwyjisgajeeosuemq.supabase.co";
     const SUPABASE_ANON = "sb_publishable_H8Un_zfq-DzAu2255hEIQA_x7bD16sU";
-    const UPRIZE_KEYS = ["uprize", "bex", "o.d", "ducduy", "duc duy", "đức duy"];
+
+    // Cấu hình riêng cho 6 hạng mục
+    const AWARD_CONFIG = {
+      "26": { title: "WeYoung Artist", targetLabel: "UPRIZE", keys: ["uprize"], allowFocus: true },
+      "33": { title: "Best Brand Ambassador", targetLabel: "UPRIZE", keys: ["uprize"], allowFocus: true },
+      "27": { title: "Best Fandom Forever", targetLabel: "RIZER", keys: ["rizer"], allowFocus: true },
+      "28": { title: "Best FanMeeting Of The Year", targetLabel: "FM127.01MHz", keys: ["fm127", "127.01"], allowFocus: true },
+      "34": { title: "Campaign Of The Generation", targetLabel: "CULCAT", keys: ["culcat"], allowFocus: true },
+      "36": { title: "Super App Of The Generation", targetLabel: "Shopee", keys: ["shopee"], allowFocus: false }
+    };
 
     let currentMode = "1m";
     let currentView = "all";
     let rawSnapshots = [];
     let currentRows = [];
     let visibleColsMeta = [];
+
+    function getCurrentConfig() {
+      const id = document.getElementById("awardSelect").value;
+      return AWARD_CONFIG[id] || { title: "WeYoung", targetLabel: "UPRIZE", keys: ["uprize"], allowFocus: true };
+    }
+
+    function isTargetCandidate(name, cfg) {
+      const low = (name || "").toLowerCase();
+      for (let i = 0; i < cfg.keys.length; i++) {
+        if (low.indexOf(cfg.keys[i]) !== -1) return true;
+      }
+      return false;
+    }
 
     function fmt(n) {
       return Number(n || 0).toLocaleString("vi-VN");
@@ -216,14 +282,6 @@
       return (val > 0 ? "+" : "") + val.toLocaleString("vi-VN");
     }
 
-    function isUprize(name) {
-      const low = (name || "").toLowerCase();
-      for (let i = 0; i < UPRIZE_KEYS.length; i++) {
-        if (low.indexOf(UPRIZE_KEYS[i]) !== -1) return true;
-      }
-      return false;
-    }
-
     function toVN(isoStr) {
       return new Date(new Date(isoStr).getTime() + 7 * 3600 * 1000);
     }
@@ -232,18 +290,43 @@
       return String(n).padStart(2, "0");
     }
 
+    function updateHeaderAndControls() {
+      const cfg = getCurrentConfig();
+      document.getElementById("mainTitle").innerText = "RIZER TRACKER - " + cfg.title;
+
+      const viewTabs = document.getElementById("viewTabs");
+      const focusBtn = document.getElementById("focusBtn");
+      if (cfg.allowFocus) {
+        viewTabs.style.display = "inline-flex";
+        focusBtn.innerText = "Chỉ " + cfg.targetLabel + " & sát cạnh";
+      } else {
+        viewTabs.style.display = "none";
+        currentView = "all";
+      }
+
+      const btns = document.querySelectorAll(".view-btn");
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("active", btns[i].dataset.view === currentView);
+      }
+    }
+
+    function onAwardChange() {
+      updateHeaderAndControls();
+      loadData();
+    }
+
     function setMode(mode) {
       currentMode = mode;
       const btns = document.querySelectorAll(".tab-btn");
       for (let i = 0; i < btns.length; i++) {
         btns[i].classList.toggle("active", btns[i].dataset.mode === mode);
       }
-      const label = mode === "1m" ? "1 phút" : (mode === "1h" ? "1 giờ" : "24 giờ");
-      document.getElementById("mainTitle").innerText = "Lịch sử từng mốc " + label;
       buildAndRender();
     }
 
     function setView(view) {
+      const cfg = getCurrentConfig();
+      if (!cfg.allowFocus) view = "all";
       currentView = view;
       const btns = document.querySelectorAll(".view-btn");
       for (let i = 0; i < btns.length; i++) {
@@ -253,8 +336,9 @@
     }
 
     async function loadData() {
+      updateHeaderAndControls();
       const awardId = document.getElementById("awardSelect").value;
-      const url = SUPABASE_URL + "/rest/v1/vote_snapshots?award_id=eq." + awardId + "&select=created_at,top5&order=created_at.desc&limit=3000";
+      const url = SUPABASE_URL + "/rest/v1/vote_snapshots?award_id=eq." + awardId + "&select=created_at,top5&order=created_at.desc&limit=5000";
 
       try {
         const res = await fetch(url, {
@@ -271,23 +355,36 @@
         rawSnapshots = Array.isArray(data) ? data : [];
         buildAndRender();
         document.getElementById("lastSync").innerText =
-          "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN") + " • Tự động mỗi 30s";
+          "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN") + " • Tự động cập nhật mỗi 30 giây";
       } catch (e) {
         document.getElementById("vsLine").innerText = "Lỗi tải dữ liệu: " + e.message;
       }
     }
 
+    // Gom nhóm thời gian (chừa khung đóng cổng 00:00 - 01:00)
     function getBucketKey(vnDate, mode) {
       const y = vnDate.getUTCFullYear();
       const m = pad2(vnDate.getUTCMonth() + 1);
       const d = pad2(vnDate.getUTCDate());
-      const h = pad2(vnDate.getUTCHours());
+      const h = vnDate.getUTCHours();
       const min = pad2(vnDate.getUTCMinutes());
 
-      if (mode === "1m") return y + "-" + m + "-" + d + " " + h + ":" + min;
-      if (mode === "1h") return y + "-" + m + "-" + d + " " + h + ":00";
+      if (mode === "1m") return y + "-" + m + "-" + d + " " + pad2(h) + ":" + min;
+      if (mode === "1h") return y + "-" + m + "-" + d + " " + pad2(h) + ":00";
+
+      // Dịch lùi 1 tiếng để 01:00 sáng là mốc 00:00 của ngày bình chọn WeYoung
+      // Toàn bộ 00:00 - 00:59 thuộc về cuối ngày hôm trước (trước giờ đóng cổng)
       const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
-      return shifted.getUTCFullYear() + "-" + pad2(shifted.getUTCMonth() + 1) + "-" + pad2(shifted.getUTCDate());
+      const sy = shifted.getUTCFullYear();
+      const sm = pad2(shifted.getUTCMonth() + 1);
+      const sd = pad2(shifted.getUTCDate());
+      const sh = shifted.getUTCHours(); // 0..11 là Ca 1 (01:00-13:00), 12..23 là Ca 2 (13:00-01:00)
+
+      if (mode === "12h") {
+        const shiftNum = sh < 12 ? "1" : "2";
+        return sy + "-" + sm + "-" + sd + "-S" + shiftNum;
+      }
+      return sy + "-" + sm + "-" + sd;
     }
 
     function formatBucketLabel(vnDate, mode, isLive) {
@@ -298,30 +395,36 @@
 
       if (mode === "1m") return { top: h + ":" + min, sub: isLive ? "LIVE" : d + "/" + m };
       if (mode === "1h") return { top: h + ":00", sub: isLive ? "LIVE" : d + "/" + m };
+
       const shifted = new Date(vnDate.getTime() - 1 * 3600 * 1000);
+      const sd = pad2(shifted.getUTCDate());
+      const sm = pad2(shifted.getUTCMonth() + 1);
+      const sh = shifted.getUTCHours();
+
+      if (mode === "12h") {
+        const isFirstShift = sh < 12;
+        return {
+          top: isFirstShift ? "01:00–13:00" : "13:00–00:00",
+          sub: isLive ? "LIVE" : (sd + "/" + sm + (isFirstShift ? " • Ca 1" : " • Ca 2"))
+        };
+      }
       return {
-        top: pad2(shifted.getUTCDate()) + "/" + pad2(shifted.getUTCMonth() + 1),
-        sub: isLive ? "LIVE" : "01:00"
+        top: sd + "/" + sm,
+        sub: isLive ? "LIVE" : "Chốt 01:00"
       };
     }
 
-    function getSelectedIndices(top5) {
-      if (currentView === "top34") {
-        const res = [];
-        if (top5.length >= 3) res.push(2);
-        if (top5.length >= 4) res.push(3);
-        return res.length ? res : [0, 1];
-      }
-      if (currentView === "focus") {
-        let uIdx = -1;
+    function getSelectedIndices(top5, cfg) {
+      if (cfg.allowFocus && currentView === "focus") {
+        let tIdx = -1;
         for (let i = 0; i < top5.length; i++) {
-          if (isUprize(top5[i].name)) { uIdx = i; break; }
+          if (isTargetCandidate(top5[i].name, cfg)) { tIdx = i; break; }
         }
-        if (uIdx !== -1) {
+        if (tIdx !== -1) {
           const res = [];
-          if (uIdx > 0) res.push(uIdx - 1);
-          res.push(uIdx);
-          if (uIdx < top5.length - 1) res.push(uIdx + 1);
+          if (tIdx > 0) res.push(tIdx - 1);
+          res.push(tIdx);
+          if (tIdx < top5.length - 1) res.push(tIdx + 1);
           return res;
         }
       }
@@ -329,12 +432,13 @@
     }
 
     function buildAndRender() {
+      const cfg = getCurrentConfig();
       const thead = document.getElementById("tableHead");
       const tbody = document.getElementById("tableBody");
       const vsLine = document.getElementById("vsLine");
 
       if (!rawSnapshots.length) {
-        vsLine.innerText = "Chưa có dữ liệu trong kho cho mục này. Hãy đợi bot chạy vài phút rồi bấm Làm mới.";
+        vsLine.innerText = "Chưa có dữ liệu trong kho cho hạng mục này. Hãy đợi bot chạy vài phút rồi bấm Làm mới.";
         thead.innerHTML = "";
         tbody.innerHTML = "";
         return;
@@ -342,43 +446,56 @@
 
       const latest = rawSnapshots[0];
       const fullTop5 = (latest.top5 || []).slice(0, 5);
-      const selectedIndices = getSelectedIndices(fullTop5);
+      const selectedIndices = getSelectedIndices(fullTop5, cfg);
+
       visibleColsMeta = selectedIndices.map(function(idx) {
-        return { rank: idx + 1, id: fullTop5[idx].id, name: fullTop5[idx].name };
+        const cand = fullTop5[idx];
+        const isTarget = isTargetCandidate(cand.name, cfg);
+        return {
+          rank: idx + 1,
+          id: cand.id,
+          name: cand.name,
+          isTarget: isTarget,
+          displayLabel: isTarget ? ("#" + (idx + 1) + " " + cfg.targetLabel + " ★") : ("#" + (idx + 1))
+        };
       });
 
       const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
       const isClosed = vnNow.getUTCHours() === 0;
       const statusHtml = isClosed
-        ? '<span class="status-closed">Đang đóng cổng vote (00:00 - 01:00)</span>'
+        ? '<span class="status-closed">Đang đóng cổng vote (00:00 – 01:00)</span>'
         : '<span class="status-live">Mở cổng vote</span>';
 
-      if (currentView === "top34" && visibleColsMeta.length === 2) {
-        const c3 = fullTop5[2];
-        const c4 = fullTop5[3];
-        vsLine.innerHTML = '<strong style="color:var(--navy)">#3 ' + c3.name + '</strong> <span class="vs-badge">VS</span> <strong style="color:var(--blue-accent)">#4 ' + c4.name + '</strong> • Chênh lệch: <strong style="color:var(--navy)">' + fmt(c3.votes - c4.votes) + '</strong> • ' + statusHtml;
-      } else {
-        let uIdx = -1;
-        for (let i = 0; i < fullTop5.length; i++) {
-          if (isUprize(fullTop5[i].name)) { uIdx = i; break; }
-        }
-        if (uIdx !== -1) {
-          const u = fullTop5[uIdx];
-          const above = uIdx > 0 ? fullTop5[uIdx - 1] : null;
-          const below = uIdx < fullTop5.length - 1 ? fullTop5[uIdx + 1] : null;
-          const aboveTxt = above ? ("Kém #" + uIdx + " " + above.name + ': <strong style="color:var(--navy)">' + fmt(above.votes - u.votes) + "</strong>") : "Đang dẫn đầu #1";
-          const belowTxt = below ? (" • Hơn #" + (uIdx + 2) + " " + below.name + ': <strong style="color:var(--navy)">' + fmt(u.votes - below.votes) + "</strong>") : "";
-          vsLine.innerHTML = '<strong style="color:var(--blue-accent)">' + u.name + '</strong> (#' + (uIdx + 1) + ') <span class="vs-badge">GAP</span> ' + aboveTxt + belowTxt + " • " + statusHtml;
-        } else {
-          const top1 = fullTop5[0];
-          const top2 = fullTop5[1];
-          vsLine.innerHTML =
-            '<strong style="color:var(--navy)">' + (top1 ? top1.name : "") + '</strong> (#1) ' +
-            '<span class="vs-badge">VS</span> ' +
-            '<strong style="color:var(--navy)">' + (top2 ? top2.name : "") + '</strong> (#2) • ' + statusHtml;
-        }
+      // Thanh tóm tắt trên cùng: chỉ hiện tên đối tượng mục tiêu + số hạng đối thủ
+      let tIdx = -1;
+      for (let i = 0; i < fullTop5.length; i++) {
+        if (isTargetCandidate(fullTop5[i].name, cfg)) { tIdx = i; break; }
       }
 
+      if (tIdx !== -1) {
+        const targetObj = fullTop5[tIdx];
+        const above = tIdx > 0 ? fullTop5[tIdx - 1] : null;
+        const below = tIdx < fullTop5.length - 1 ? fullTop5[tIdx + 1] : null;
+
+        const aboveTxt = above
+          ? ("Cách top #" + tIdx + ': <strong style="color:var(--navy)">' + fmt(above.votes - targetObj.votes) + "</strong>")
+          : "Đang dẫn đầu top #1";
+        const belowTxt = below
+          ? (" • Hơn top #" + (tIdx + 2) + ': <strong style="color:var(--navy)">' + fmt(targetObj.votes - below.votes) + "</strong>")
+          : "";
+
+        vsLine.innerHTML =
+          '<span class="target-pill">' + cfg.targetLabel + ' <span class="star-gold">★</span></span>' +
+          '<strong>(#' + (tIdx + 1) + ')</strong> ' +
+          '<span class="vs-badge">GAP</span> ' +
+          aboveTxt + belowTxt + " • " + statusHtml;
+      } else {
+        vsLine.innerHTML =
+          '<span class="target-pill">' + cfg.targetLabel + ' <span class="star-gold">★</span></span>' +
+          '<span>Hiện chưa lọt Top 5</span> • ' + statusHtml;
+      }
+
+      // Gom nhóm dữ liệu theo mốc
       const buckets = [];
       const seen = new Map();
       for (let s = 0; s < rawSnapshots.length; s++) {
@@ -418,7 +535,14 @@
             }
           }
 
-          return { rank: meta.rank, name: meta.name, votes: curVotes, delta: delta, gapToAbove: gapToAbove, aboveRank: aboveRank };
+          return {
+            rank: meta.rank,
+            isTarget: meta.isTarget,
+            votes: curVotes,
+            delta: delta,
+            gapToAbove: gapToAbove,
+            aboveRank: aboveRank
+          };
         });
 
         const pairGaps = [];
@@ -436,22 +560,27 @@
             pair: "#" + candCols[i].rank + " - #" + candCols[i + 1].rank,
             gap: gapNow,
             change: gapChange,
-            highlight: isUprize(candCols[i].name) || isUprize(candCols[i + 1].name)
+            highlight: candCols[i].isTarget || candCols[i + 1].isTarget
           });
         }
 
         return { label: label, isLive: idx === 0, candCols: candCols, pairGaps: pairGaps };
       });
 
+      // Vẽ tiêu đề cột (ẩn tên đối thủ, chỉ hiện #1, #2... và tên mục tiêu + ★)
       let headHtml = "<tr><th>Mốc</th>";
       for (let i = 0; i < visibleColsMeta.length; i++) {
         const c = visibleColsMeta[i];
-        const cls = isUprize(c.name) ? "col-uprize" : (c.rank === 1 ? "col-1" : "");
-        headHtml += '<th class="' + cls + '">#' + c.rank + " " + c.name + "</th>";
+        const cls = c.isTarget ? "col-target" : "";
+        const labelTxt = c.isTarget
+          ? ("#" + c.rank + " " + cfg.targetLabel + ' <span class="star-gold">★</span>')
+          : ("#" + c.rank);
+        headHtml += '<th class="' + cls + '">' + labelTxt + "</th>";
       }
-      headHtml += "<th>" + (currentView === "top34" ? "Gap (#3 vs #4)" : "Gap các hạng") + "</th></tr>";
+      headHtml += "<th>Gap các hạng</th></tr>";
       thead.innerHTML = headHtml;
 
+      // Vẽ từng dòng số liệu
       let bodyHtml = "";
       for (let rIdx = 0; rIdx < currentRows.length; rIdx++) {
         const r = currentRows[rIdx];
@@ -462,7 +591,7 @@
         let candCells = "";
         for (let i = 0; i < r.candCols.length; i++) {
           const c = r.candCols[i];
-          const tdCls = isUprize(c.name) ? "col-uprize" : "";
+          const tdCls = c.isTarget ? "col-target" : "";
           const deltaCls = c.delta > 0 ? "pos" : "zero";
           let gapLine = '<div class="val-gap-sub" style="color:var(--blue-accent)">Mốc trên</div>';
           if (i > 0 && c.gapToAbove !== null) {
@@ -499,10 +628,14 @@
 
     function copyCSV() {
       if (!currentRows.length) return;
+      const cfg = getCurrentConfig();
       const headers = ["Moc"];
       for (let i = 0; i < visibleColsMeta.length; i++) {
-        headers.push("#" + visibleColsMeta[i].rank + " " + visibleColsMeta[i].name + " (Tong)");
-        headers.push("#" + visibleColsMeta[i].rank + " " + visibleColsMeta[i].name + " (+/-)");
+        const colName = visibleColsMeta[i].isTarget
+          ? ("#" + visibleColsMeta[i].rank + " " + cfg.targetLabel)
+          : ("#" + visibleColsMeta[i].rank);
+        headers.push(colName + " (Tong)");
+        headers.push(colName + " (+/-)");
       }
       if (currentRows[0] && currentRows[0].pairGaps) {
         for (let g = 0; g < currentRows[0].pairGaps.length; g++) {
