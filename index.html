@@ -227,8 +227,8 @@
     </div>
 
     <div class="vote-bar">
-      <span class="vote-bar-label">Click để vote cho UPRIZE <span class="star-gold">★</span>:</span>
-      <a class="vote-link-url" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener noreferrer">
+      <span class="vote-bar-label" id="voteLabel">Click để vote cho UPRIZE <span class="star-gold">★</span>:</span>
+      <a class="vote-link-url" id="voteUrl" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener noreferrer">
         https://weyoung.vn/chi-tiet-de-cu/uprize-7420
       </a>
     </div>
@@ -277,12 +277,48 @@
     const SUPABASE_ANON = "sb_publishable_H8Un_zfq-DzAu2255hEIQA_x7bD16sU";
 
     const AWARD_CONFIG = {
-      "26": { title: "WeYoung Artist", targetLabel: "UPRIZE", keys: ["uprize"], allowFocus: true },
-      "33": { title: "Best Brand Ambassador", targetLabel: "UPRIZE", keys: ["uprize"], allowFocus: true },
-      "27": { title: "Best Fandom Forever", targetLabel: "RIZER", keys: ["rizer"], allowFocus: true },
-      "28": { title: "Best FanMeeting Of The Year", targetLabel: "FM127.01MHz", keys: ["fm127", "127.01"], allowFocus: true },
-      "34": { title: "Campaign Of The Generation", targetLabel: "CULCAT", keys: ["culcat"], allowFocus: true },
-      "36": { title: "Super App Of The Generation", targetLabel: "Shopee", keys: ["shopee"], allowFocus: false }
+      "26": {
+        title: "WeYoung Artist",
+        targetLabel: "UPRIZE",
+        keys: ["uprize"],
+        allowFocus: true,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/uprize-7420"
+      },
+      "33": {
+        title: "Best Brand Ambassador",
+        targetLabel: "UPRIZE",
+        keys: ["uprize"],
+        allowFocus: true,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/uprize-x-shopee-7248"
+      },
+      "27": {
+        title: "Best Fandom Forever",
+        targetLabel: "RIZER",
+        keys: ["rizer"],
+        allowFocus: true,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/rizer-7292"
+      },
+      "28": {
+        title: "Best FanMeeting Of The Year",
+        targetLabel: "FM127.01MHz",
+        keys: ["fm127", "127.01"],
+        allowFocus: true,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/fm12701mhz-7312"
+      },
+      "34": {
+        title: "Campaign Of The Generation",
+        targetLabel: "CULCAT",
+        keys: ["culcat"],
+        allowFocus: true,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/the-he-giat-de-omo-x-culcat-7329"
+      },
+      "36": {
+        title: "Super App Of The Generation",
+        targetLabel: "Shopee",
+        keys: ["shopee"],
+        allowFocus: false,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/shopee-7445"
+      }
     };
 
     let currentMode = "1m";
@@ -293,7 +329,13 @@
 
     function getCurrentConfig() {
       const id = document.getElementById("awardSelect").value;
-      return AWARD_CONFIG[id] || { title: "WeYoung", targetLabel: "UPRIZE", keys: ["uprize"], allowFocus: true };
+      return AWARD_CONFIG[id] || {
+        title: "WeYoung",
+        targetLabel: "UPRIZE",
+        keys: ["uprize"],
+        allowFocus: true,
+        voteUrl: "https://weyoung.vn/chi-tiet-de-cu/uprize-7420"
+      };
     }
 
     function isTargetCandidate(name, cfg) {
@@ -324,6 +366,13 @@
     function updateHeaderAndControls() {
       const cfg = getCurrentConfig();
       document.getElementById("mainTitle").innerText = "RIZER TRACKER - " + cfg.title;
+
+      // Cập nhật nhãn và đường link vote tương ứng từng hạng mục
+      document.getElementById("voteLabel").innerHTML =
+        'Click để vote cho ' + cfg.targetLabel + ' <span class="star-gold">★</span>:';
+      const voteUrlEl = document.getElementById("voteUrl");
+      voteUrlEl.href = cfg.voteUrl;
+      voteUrlEl.innerText = cfg.voteUrl;
 
       const viewTabs = document.getElementById("viewTabs");
       const focusBtn = document.getElementById("focusBtn");
