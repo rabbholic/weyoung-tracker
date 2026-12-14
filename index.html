@@ -90,17 +90,29 @@
 
     .vote-bar {
       margin-bottom: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--baby-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.86rem;
     }
-    .vote-link-btn {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 10px 16px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--baby-blue) 0%, var(--baby-blue-strong) 100%);
-      color: var(--navy); border: 1px solid var(--baby-border);
-      text-decoration: none; font-size: 0.9rem; font-weight: 800;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12); transition: 0.15s;
+    .vote-bar-label {
+      font-weight: 800;
+      color: var(--navy);
     }
-    .vote-link-btn:hover {
-      background: var(--baby-blue-strong); transform: translateY(-1px);
+    .vote-link-url {
+      color: var(--blue-accent);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .vote-link-url:hover {
+      color: var(--navy);
     }
 
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--baby-border); }
@@ -215,10 +227,9 @@
     </div>
 
     <div class="vote-bar">
-      <a class="vote-link-btn" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener noreferrer">
-        <span>Vote cho UPRIZE tại WeYoung 2026</span>
-        <span class="star-gold">★</span>
-        <span>↗</span>
+      <span class="vote-bar-label">Click để vote cho UPRIZE <span class="star-gold">★</span>:</span>
+      <a class="vote-link-url" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener noreferrer">
+        https://weyoung.vn/chi-tiet-de-cu/uprize-7420
       </a>
     </div>
 
