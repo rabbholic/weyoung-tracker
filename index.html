@@ -60,7 +60,7 @@
 
     .toolbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 16px;
+      gap: 12px; margin-bottom: 12px;
     }
     .left-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .tabs {
@@ -87,6 +87,21 @@
       padding: 9px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
     }
     .btn-outline:hover { background: var(--baby-blue); }
+
+    .vote-bar {
+      margin-bottom: 14px;
+    }
+    .vote-link-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--baby-blue) 0%, var(--baby-blue-strong) 100%);
+      color: var(--navy); border: 1px solid var(--baby-border);
+      text-decoration: none; font-size: 0.9rem; font-weight: 800;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12); transition: 0.15s;
+    }
+    .vote-link-btn:hover {
+      background: var(--baby-blue-strong); transform: translateY(-1px);
+    }
 
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--baby-border); }
     table { width: 100%; border-collapse: collapse; min-width: 560px; }
@@ -197,6 +212,14 @@
         <button class="btn-outline" onclick="loadData()">Làm mới</button>
         <button class="btn-outline" id="copyCsvBtn" onclick="copyCSV()">Copy CSV</button>
       </div>
+    </div>
+
+    <div class="vote-bar">
+      <a class="vote-link-btn" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener noreferrer">
+        <span>Vote cho UPRIZE tại WeYoung 2026</span>
+        <span class="star-gold">★</span>
+        <span>↗</span>
+      </a>
     </div>
 
     <div class="table-wrap">
